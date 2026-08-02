@@ -19,6 +19,9 @@
 
         <!-- MAIN ACTIVITY -->
         <activity
+            android:name=".AddContactActivity"
+            android:exported="false"/>
+        <activity
             android:name=".MainActivity"
             android:exported="true">
 

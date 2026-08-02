@@ -17,6 +17,7 @@ import android.view.WindowManager
 import android.widget.Button
 import android.widget.EditText
 import android.widget.Toast
+import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
@@ -30,18 +31,19 @@ class MainActivity : AppCompatActivity() {
     private lateinit var speechRecognizer: SpeechRecognizer
     private lateinit var fusedLocationClient: FusedLocationProviderClient
     private lateinit var siren: Ringtone
+    private lateinit var txtContacts: TextView
+
     private var monitoringActive = false
     private val emergencyPin = "1234"
 
-    private val emergencyNumbers = arrayOf(
-        "9747325820",
-        "7561815710"
-    )
+    private var emergencyNumbers = arrayOf<String>()
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        txtContacts = findViewById(R.id.txtContacts)
         fusedLocationClient =
             LocationServices.getFusedLocationProviderClient(this)
 
@@ -64,23 +66,26 @@ class MainActivity : AppCompatActivity() {
             RingtoneManager.getRingtone(applicationContext, alarmUri)
 
         requestPermissions()
+        loadEmergencyContact()
 
         startForegroundService(
             Intent(this, ForegroundService::class.java)
         )
 
         findViewById<Button>(R.id.btnEmergency).setOnClickListener {
-
             monitoringActive = true
-
             startListening()
-
-            Toast.makeText(
-                this,
-                "Listening started",
-                Toast.LENGTH_SHORT
-            ).show()
         }
+
+        findViewById<Button>(R.id.btnAddContact).setOnClickListener {
+            val intent = Intent(this, AddContactActivity::class.java)
+            startActivity(intent)
+        }
+    }   // <-- onCreate ends HERE
+
+    override fun onResume() {
+        super.onResume()
+        loadEmergencyContact()
     }
 
     private fun requestPermissions() {
@@ -231,12 +236,44 @@ class MainActivity : AppCompatActivity() {
             Toast.LENGTH_SHORT
         ).show()
 
+        if (emergencyNumbers.isEmpty()) {
+
+            Toast.makeText(
+                this,
+                "No emergency contacts saved",
+                Toast.LENGTH_SHORT
+            ).show()
+
+            return
+        }
+
+        if (emergencyNumbers.isEmpty()) {
+
+            Toast.makeText(
+                this,
+                "No emergency contacts saved",
+                Toast.LENGTH_SHORT
+            ).show()
+
+            return
+        }
+
+        if (emergencyNumbers.isEmpty()) {
+
+            Toast.makeText(
+                this,
+                "No emergency contacts saved",
+                Toast.LENGTH_SHORT
+            ).show()
+
+            return
+        }
+
         val callIntent =
             Intent(Intent.ACTION_CALL)
 
         callIntent.data =
             Uri.parse("tel:${emergencyNumbers[0]}")
-
         if (
             ContextCompat.checkSelfPermission(
                 this,
@@ -324,7 +361,27 @@ class MainActivity : AppCompatActivity() {
             }
                 .show()
     }
+    private fun loadEmergencyContact() {
 
+        val sharedPref = getSharedPreferences("emergency", MODE_PRIVATE)
+
+        val contact1 = sharedPref.getString("contact1", "") ?: ""
+        val contact2 = sharedPref.getString("contact2", "") ?: ""
+        val contact3 = sharedPref.getString("contact3", "") ?: ""
+
+        emergencyNumbers = arrayOf(contact1, contact2, contact3)
+            .filter { it.isNotEmpty() }
+            .toTypedArray()
+
+        if (emergencyNumbers.isEmpty()) {
+
+            txtContacts.text = "No Contact Saved"
+
+        } else {
+
+            txtContacts.text = emergencyNumbers.joinToString("\n")
+        }
+    }
     override fun onDestroy() {
         super.onDestroy()
 

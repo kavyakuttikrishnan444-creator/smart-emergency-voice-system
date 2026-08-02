@@ -12,21 +12,41 @@ class AddContactActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_add_contact)
 
-        val phoneInput = findViewById<EditText>(R.id.etPhone)
+        val phone1 = findViewById<EditText>(R.id.etPhone1)
+        val phone2 = findViewById<EditText>(R.id.etPhone2)
+        val phone3 = findViewById<EditText>(R.id.etPhone3)
+
         val saveBtn = findViewById<Button>(R.id.btnSave)
 
         saveBtn.setOnClickListener {
-            val phone = phoneInput.text.toString()
 
-            if (phone.length < 10) {
-                Toast.makeText(this, "Enter valid number", Toast.LENGTH_SHORT).show()
+            val number1 = phone1.text.toString().trim()
+            val number2 = phone2.text.toString().trim()
+            val number3 = phone3.text.toString().trim()
+
+            if (number1.isEmpty()) {
+                Toast.makeText(
+                    this,
+                    "Please enter at least Contact 1",
+                    Toast.LENGTH_SHORT
+                ).show()
                 return@setOnClickListener
             }
 
             val sharedPref = getSharedPreferences("emergency", MODE_PRIVATE)
-            sharedPref.edit().putString("contact", phone).apply()
 
-            Toast.makeText(this, "Emergency contact saved", Toast.LENGTH_SHORT).show()
+            sharedPref.edit()
+                .putString("contact1", number1)
+                .putString("contact2", number2)
+                .putString("contact3", number3)
+                .apply()
+
+            Toast.makeText(
+                this,
+                "Emergency contacts saved",
+                Toast.LENGTH_SHORT
+            ).show()
+
             finish()
         }
     }

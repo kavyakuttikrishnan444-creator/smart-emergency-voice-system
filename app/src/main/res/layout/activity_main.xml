@@ -8,10 +8,45 @@
         android:id="@+id/btnEmergency"
         android:layout_width="240dp"
         android:layout_height="70dp"
-        android:layout_centerInParent="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="120dp"
         android:text="EMERGENCY"
         android:textSize="22sp"
         android:textColor="#FFFFFF"
         android:backgroundTint="#D32F2F"/>
-</RelativeLayout>
 
+    <Button
+        android:id="@+id/btnAddContact"
+        android:layout_width="240dp"
+        android:layout_height="60dp"
+        android:layout_below="@id/btnEmergency"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="20dp"
+        android:text="ADD EMERGENCY CONTACT"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#1976D2"/>
+
+    <TextView
+        android:id="@+id/txtSavedContacts"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/btnAddContact"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="35dp"
+        android:text="Saved Contact"
+        android:textStyle="bold"
+        android:textSize="20sp"
+        android:textColor="#FFFFFF"/>
+
+    <TextView
+        android:id="@+id/txtContacts"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/txtSavedContacts"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="10dp"
+        android:text="No Contact Saved"
+        android:textSize="18sp"
+        android:textColor="#FFFFFF"/>
+
+</RelativeLayout>

@@ -7,23 +7,39 @@
     android:gravity="center">
 
     <TextView
-        android:text="Add Emergency Contact"
-        android:textSize="22sp"
-        android:layout_marginBottom="20dp"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"/>
+        android:layout_height="wrap_content"
+        android:text="Add Emergency Contacts"
+        android:textSize="22sp"
+        android:layout_marginBottom="20dp"/>
 
     <EditText
-        android:id="@+id/etPhone"
-        android:hint="Enter phone number"
-        android:inputType="phone"
+        android:id="@+id/etPhone1"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        android:layout_height="wrap_content"
+        android:hint="Emergency Contact 1"
+        android:inputType="phone"/>
+
+    <EditText
+        android:id="@+id/etPhone2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="15dp"
+        android:hint="Emergency Contact 2"
+        android:inputType="phone"/>
+
+    <EditText
+        android:id="@+id/etPhone3"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="15dp"
+        android:hint="Emergency Contact 3"
+        android:inputType="phone"/>
 
     <Button
         android:id="@+id/btnSave"
-        android:text="Save Contact"
-        android:layout_marginTop="20dp"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="Save Contacts"/>
 </LinearLayout>
