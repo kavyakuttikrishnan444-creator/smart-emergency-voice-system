@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="#000000"
+    android:padding="24dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="🚨 EMERGENCY MODE"
+        android:textColor="#FF0000"
+        android:textStyle="bold"
+        android:textSize="28sp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Location Shared ✓"
+        android:textColor="#FFFFFF"
+        android:textSize="18sp"
+        android:layout_marginTop="25dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Calling Emergency Contact ✓"
+        android:textColor="#FFFFFF"
+        android:textSize="18sp"
+        android:layout_marginTop="10dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Siren Active ✓"
+        android:textColor="#FFFFFF"
+        android:textSize="18sp"
+        android:layout_marginTop="10dp"/>
+    <TextView
+        android:id="@+id/txtAddress"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:gravity="center"
+        android:text="Fetching current address..."
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"/>
+
+    <TextView
+        android:id="@+id/txtPoliceStations"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:gravity="center"
+        android:text="🚓 Finding nearest police station..."
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        android:textStyle="bold"/>
+
+    <Button
+        android:id="@+id/btnPolice"
+        android:layout_width="250dp"
+        android:layout_height="wrap_content"
+        android:text="🚓 Nearest Police Station"
+        android:layout_marginTop="35dp"/>
+
+    <Button
+        android:id="@+id/btnHospital"
+        android:layout_width="250dp"
+        android:layout_height="wrap_content"
+        android:text="🏥 Nearest Hospital"
+        android:layout_marginTop="15dp"/>
+
+    <Button
+        android:id="@+id/btnCallPolice"
+        android:layout_width="250dp"
+        android:layout_height="wrap_content"
+        android:text="📞 Call Police (112)"
+        android:layout_marginTop="15dp"/>
+
+    <Button
+        android:id="@+id/btnSafe"
+        android:layout_width="250dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="15dp"
+        android:backgroundTint="#4CAF50"
+        android:text="🟢 I'M SAFE"
+        android:textAllCaps="false"/>
+
+</LinearLayout>
